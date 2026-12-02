@@ -1,4 +1,25 @@
-from app.main import get_coin_combination
+import app.main as main
 
 
-# write your tests here
+def test_zero_cents() -> None:
+    assert main.get_coin_combination(0) == [0, 0, 0, 0]
+
+
+def test_one_cent() -> None:
+    assert main.get_coin_combination(1) == [1, 0, 0, 0]
+
+
+def test_exact_coins() -> None:
+    assert main.get_coin_combination(5) == [0, 1, 0, 0]
+    assert main.get_coin_combination(10) == [0, 0, 1, 0]
+    assert main.get_coin_combination(25) == [0, 0, 0, 1]
+
+
+def test_combinations() -> None:
+    assert main.get_coin_combination(6) == [1, 1, 0, 0]
+    assert main.get_coin_combination(17) == [2, 1, 1, 0]
+    assert main.get_coin_combination(50) == [0, 0, 0, 2]
+
+
+def test_large_amount() -> None:
+    assert main.get_coin_combination(99) == [4, 0, 2, 3]
