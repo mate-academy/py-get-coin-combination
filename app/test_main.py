@@ -57,7 +57,6 @@ def test_should_use_smallest_number_of_coins(cents: int) -> None:
     assert pennies < 5
     assert nickels < 2
     assert dimes < 3
-    assert not (nickels == 1 and dimes == 2 and pennies >= 0 and cents % 25 >= 25)
 
 
 @pytest.mark.parametrize(
