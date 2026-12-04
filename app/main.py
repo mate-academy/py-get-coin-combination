@@ -1,9 +1,5 @@
-def get_coin_combination(cents: int) -> list:
-    values = [1, 5, 10, 25]
-    coins = [0, 0, 0, 0]
-
-    for i in range(3, -1, -1):
-        coins[i] = cents // values[i]
-        cents -= coins[i] * values[i]
-
-    return coins
+def get_coin_combination(cents: int) -> list[int]:
+    quarters, cents = divmod(cents, 25)
+    dimes, cents = divmod(cents, 10)
+    nickels, pennies = divmod(cents, 5)
+    return [pennies, nickels, dimes, quarters]
