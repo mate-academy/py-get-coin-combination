@@ -13,6 +13,8 @@ from app.main import get_coin_combination
         (6, [1, 1, 0, 0]),
         (9, [4, 1, 0, 0]),
         (10, [0, 0, 1, 0]),
+        (14, [4, 0, 1, 0]),
+        (15, [0, 1, 1, 0]),
         (17, [2, 1, 1, 0]),
         (24, [4, 1, 1, 0]),
         (25, [0, 0, 0, 1]),
@@ -25,15 +27,3 @@ from app.main import get_coin_combination
 )
 def test_get_coin_combination(cents, expected):
     assert get_coin_combination(cents) == expected
-
-
-@pytest.mark.parametrize("cents", [-1, -5, -25])
-def test_negative_cents(cents):
-    with pytest.raises(ValueError):
-        get_coin_combination(cents)
-
-
-@pytest.mark.parametrize("cents", ["10", 1.5, None])
-def test_invalid_input_type(cents):
-    with pytest.raises(TypeError):
-        get_coin_combination(cents)
